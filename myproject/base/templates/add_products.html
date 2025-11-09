@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+
+    <center>
+           <h3>Add Products</h3>
+           <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="">p_category</label>
+            <input type="text" name="p_category" id=""> <br>
+       
+            <label for="">p_name</label>
+            <input type="text" name="p_name" id=""> <br>
+       
+            <label for="">p_desc</label>
+            <input type="text" name="p_desc" id=""> <br>
+       
+            <label for="">p_price</label>
+            <input type="text" name="p_price" id=""> <br>
+       
+
+            <input type="file" name="p_images" id=""> <br>
+
+            <input type="submit" name="" id="">
+
+           </form>
+    </center>
+
+    {% endblock content %}

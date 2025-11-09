@@ -1,0 +1,121 @@
+{% extends 'main.html' %}
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9fafb;
+        margin: 0;
+        padding: 0;
+    }
+
+    center {
+        display: block;
+        background-color: #ffffff;
+        margin: 40px auto;
+        width: 70%;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+
+    h2, h3 {
+        color: #333333;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 90%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background-color: #fff;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px;
+        text-align: center;
+    }
+
+    td {
+        padding: 8px;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    textarea, select {
+        width: 80%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+</style>
+
+<center>
+    <h2>🧾 Checkout</h2>
+
+    <h3>Order Summary</h3>
+    <table>
+        <tr>
+            <th>Sl.No</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+        {% for i in cartproducts %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.pname }}</td>
+            <td>₹{{ i.price }}</td>
+            <td>{{ i.quatity }}</td>
+            <td>₹{{ i.totalprice }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total Amount: ₹{{ TA }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label><strong>Shipping Address:</strong></label><br>
+        <textarea name="address" required rows="3" placeholder="Enter full address"></textarea><br><br>
+
+        <label><strong>Payment Method:</strong></label><br>
+        <select name="payment_method" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Credit Card">Credit Card</option>
+        </select><br><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+</center>
+{% endblock content %}

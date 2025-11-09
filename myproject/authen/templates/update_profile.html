@@ -1,0 +1,121 @@
+{% extends 'main.html' %}
+{% block content %}
+<style>
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Container Box */
+.update-container {
+    background-color: #ffffff;
+    width: 480px;
+    margin-top: 80px;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.update-container:hover {
+    transform: translateY(-5px);
+}
+
+/* Heading */
+.update-container h1 {
+    color: #ff6b6b;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    background-color: #fafafa;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color: #ff6b6b;
+    background-color: #fff;
+}
+
+/* Submit Button */
+input[type="submit"] {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #ff4c4c;
+    transform: translateY(-2px);
+}
+
+/* Success message */
+p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: green;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .update-container {
+        width: 90%;
+        padding: 25px;
+    }
+}
+</style>
+
+<center>
+    <div class="update-container">
+        <h1>Update Profile</h1>
+
+        <div class="form">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <label for="first_name">First Name</label>
+                <input type="text" name="first_name" id="first_name" value="{{ request.user.first_name }}" required>
+
+                <label for="last_name">Last Name</label>
+                <input type="text" name="last_name" id="last_name" value="{{ request.user.last_name }}" required>
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" value="{{ request.user.email }}" required>
+
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" value="{{ request.user.username }}" required>
+
+                <input type="submit" value="Update Profile">
+            </form>
+        </div>
+    </div>
+</center>
+{% endblock content %}
